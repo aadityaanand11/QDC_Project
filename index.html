@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spooky Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-image: url('halloween-dark-night-scenery-background-concept-free-vector.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background-color: rgba(22, 33, 62, 0.85);
+        padding: 30px;
+        border-radius: 8px;
+        width: 320px;
+        border: 1px solid #0f3460;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .input-field {
+        margin-bottom: 15px;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        background-color: #e94560;
+        color: white;
+        border-color: #16213e;
+    }
+    input:focus {
+        outline: none;
+        border-color: #e94560;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        background-color: #e94560;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #d43d51;
+    }
+    .switch-form {
+        text-align: center;
+        margin-top: 15px;
+    }
+    .switch-form a {
+        color: #e94560;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .switch-form a:hover {
+        text-decoration: underline;
+    }
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div id="login-form">
+            <h2>Login</h2>
+            <div class="input-field">
+                <input type="email" placeholder="Email">
+            </div>
+            <div class="input-field">
+                <input type="password" placeholder="Password">
+            </div>
+            <button>Login</button>
+            <p class="switch-form">
+                Don't have an account? <a id="show-signup-link">Sign Up</a>
+            </p>
+        </div>
+        <div id="signup-form" class="hidden">
+            <h2>Sign Up</h2>
+            <div class="input-field">
+                <input type="text" placeholder="Username">
+            </div>
+            <div class="input-field">
+                <input type="email" placeholder="Email">
+            </div>
+            <div class="input-field">
+                <input type="password" placeholder="Password">
+            </div>
+            <button>Sign Up</button>
+            <p class="switch-form">
+                Already have an account? <a id="show-login-link">Login</a>
+            </p>
+        </div>
+    </div>
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const showSignupLink = document.getElementById('show-signup-link');
+        const showLoginLink = document.getElementById('show-login-link');
+        showSignupLink.addEventListener('click', function() {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+        });
+        showLoginLink.addEventListener('click', function() {
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
